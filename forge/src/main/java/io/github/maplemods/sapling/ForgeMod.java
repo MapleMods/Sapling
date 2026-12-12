@@ -1,5 +1,6 @@
 package io.github.maplemods.sapling;
 
+import io.github.maplemods.sapling.commonnetwork.CommonNetworkForge;
 import io.github.maplemods.sapling.data.Constants;
 import io.github.maplemods.sapling.forge.event.ForgeSaplingClientEvents;
 import io.github.maplemods.sapling.forge.event.ForgeSaplingEvents;
@@ -16,6 +17,7 @@ import net.minecraftforge.fml.loading.FMLEnvironment;
 public class ForgeMod {
 
     public ForgeMod(FMLJavaModLoadingContext modLoadingContext) {
+        new CommonNetworkForge();
         CommonMod.init();
 
         IEventBus modEventBus = modLoadingContext.getModEventBus();
