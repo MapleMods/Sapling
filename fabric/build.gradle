@@ -15,8 +15,6 @@ dependencies {
 
     api("com.terraformersmc:modmenu:18.0.0-alpha.7") { exclude(module: "fabric-api") }
 	
-    implementation "mysticdrew:common-networking-fabric:${common_networking_version}"
-    include "mysticdrew:common-networking-fabric:${common_networking_version}"
 }
 
 loom {

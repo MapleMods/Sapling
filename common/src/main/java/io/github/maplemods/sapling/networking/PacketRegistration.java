@@ -1,6 +1,6 @@
 package io.github.maplemods.sapling.networking;
 
-import commonnetwork.api.Network;
+import io.github.maplemods.sapling.commonnetwork.api.Network;
 import io.github.maplemods.sapling.networking.packets.ToClientSendEntityTextureDataPacket;
 import io.github.maplemods.sapling.networking.packets.ToClientSyncAllEntityTexturesPacket;
 import io.github.maplemods.sapling.networking.packets.ToServerRequestEntityTextureDataPacket;

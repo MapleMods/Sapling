@@ -1,6 +1,6 @@
 # Sapling
 
-Minecraft 26.1.2 | Version 3.3
+Minecraft 26.1.2 | Version 4.0
 
 Download the mod here! :)
 
