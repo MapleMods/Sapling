@@ -1,5 +1,6 @@
 package io.github.maplemods.sapling;
 
+import io.github.maplemods.sapling.commonnetwork.CommonNetworkNeoForge;
 import io.github.maplemods.sapling.data.Constants;
 import io.github.maplemods.sapling.functions.ConfigFunctions;
 import io.github.maplemods.sapling.neoforge.event.NeoForgeSaplingClientEvents;
@@ -15,6 +16,7 @@ import net.neoforged.neoforge.common.NeoForge;
 public class NeoForgeMod {
 
     public NeoForgeMod(IEventBus eventBus) {
+        new CommonNetworkNeoForge(eventBus);
         CommonMod.init();
 
         eventBus.addListener(this::loadComplete);

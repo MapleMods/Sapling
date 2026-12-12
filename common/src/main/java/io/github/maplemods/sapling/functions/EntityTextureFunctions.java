@@ -1,6 +1,6 @@
 package io.github.maplemods.sapling.functions;
 
-import commonnetwork.api.Dispatcher;
+import io.github.maplemods.sapling.commonnetwork.api.Dispatcher;
 import io.github.maplemods.sapling.config.ConfigHandler;
 import io.github.maplemods.sapling.data.CategoryDefaults;
 import io.github.maplemods.sapling.data.CategoryEntry;
