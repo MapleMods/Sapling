@@ -7,7 +7,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
-import commonnetwork.api.Dispatcher;
+import io.github.maplemods.sapling.commonnetwork.api.Dispatcher;
 import io.github.maplemods.sapling.config.ConfigHandler;
 import io.github.maplemods.sapling.data.CategoryEntry;
 import io.github.maplemods.sapling.data.Constants;

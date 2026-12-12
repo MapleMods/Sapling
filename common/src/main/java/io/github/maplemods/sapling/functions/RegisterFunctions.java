@@ -12,7 +12,7 @@ import java.util.HashMap;
 import java.util.List;
 
 public class RegisterFunctions {
-    public static void registerTextures(String modId, EntityType<?> entityType, String category, String textureName, double weight) {
+    public static synchronized void registerTextures(String modId, EntityType<?> entityType, String category, String textureName, double weight) {
         if (!Textures.texturePairs.containsKey(entityType)) {
             Textures.texturePairs.put(entityType, new ArrayList<>());
             Textures.defaultTexturePairs.put(entityType, new ArrayList<>());
@@ -54,7 +54,7 @@ public class RegisterFunctions {
 
     // Texture engine (Sapling 3.0). vanillaPath is "entity/cat/cat_calico" (no "textures/", no ".png"),
     // "*" for the design's generic adult file, "*baby" to let babies wear that generic file too.
-    public static void registerReplacement(String modId, EntityType<?> entityType, String category, String textureName, String vanillaPath, String file) {
+    public static synchronized void registerReplacement(String modId, EntityType<?> entityType, String category, String textureName, String vanillaPath, String file) {
         String folder = "texture/entity/" + getEntityTypeName(entityType) + "/" + category + "/";
         Identifier key = Identifier.fromNamespaceAndPath(modId, folder + textureName + ".png");
         TextureEntry entry = Textures.byIdentifier.get(key);
@@ -80,7 +80,7 @@ public class RegisterFunctions {
     // Collection defaults (Sapling 3.0). A collection that does not blend in with the plain Minecraft look
     // switches the vanilla entry off for its mobs; one that may dress other mods' textures opts in.
     // A player's config file still wins.
-    public static void hideVanillaTextureByDefault(EntityType<?> entityType) {
+    public static synchronized void hideVanillaTextureByDefault(EntityType<?> entityType) {
         hideVanillaEntry(Textures.texturePairs.get(entityType));
         hideVanillaEntry(Textures.defaultTexturePairs.get(entityType));
     }
@@ -96,15 +96,15 @@ public class RegisterFunctions {
         }
     }
 
-    public static void replaceModdedTexturesByDefault(EntityType<?> entityType) {
+    public static synchronized void replaceModdedTexturesByDefault(EntityType<?> entityType) {
         Textures.replaceModdedByDefault.add(entityType);
     }
 
-    public static void registerCategory(String modId, String category, String kind) {
+    public static synchronized void registerCategory(String modId, String category, String kind) {
         registerCategory(modId, category, kind, 1, 1, 12, 31);
     }
 
-    public static void registerCategory(String modId, String category, String kind, int fromMonth, int fromDay, int toMonth, int toDay) {
+    public static synchronized void registerCategory(String modId, String category, String kind, int fromMonth, int fromDay, int toMonth, int toDay) {
         if (!CategoryDefaults.register(modId, category, kind, MonthDay.of(fromMonth, fromDay), MonthDay.of(toMonth, toDay))) {
             return;
         }
@@ -121,7 +121,7 @@ public class RegisterFunctions {
     }
 
     @Deprecated
-    public static void registerBeeTextures(Identifier textureIdentifier, double weight) {
+    public static synchronized void registerBeeTextures(Identifier textureIdentifier, double weight) {
         // Extract texture name from path: texture/entity/bee/{textureName}.png
         String path = textureIdentifier.getPath();
         String textureName = path.substring(path.lastIndexOf('/') + 1).replace(".png", "");
