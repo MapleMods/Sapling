@@ -80,8 +80,6 @@ dependencies {
     implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
     annotationProcessor 'net.minecraftforge:eventbus-validator:7.0-beta.10'
 
-    implementation "mysticdrew:common-networking-forge:${common_networking_version}-${minecraft_version}"
-    jarJar("mysticdrew:common-networking-forge:${common_networking_version}-${minecraft_version}")
 }
 
 sourceSets.each {
