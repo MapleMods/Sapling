@@ -1,5 +1,6 @@
 package io.github.maplemods.sapling;
 
+import io.github.maplemods.sapling.commonnetwork.CommonNetworkFabric;
 import io.github.maplemods.sapling.cmd.MapleModsCommand;
 import io.github.maplemods.sapling.event.SaplingEvents;
 import io.github.maplemods.sapling.functions.ConfigFunctions;
@@ -12,6 +13,7 @@ public class FabricMod implements ModInitializer {
     
     @Override
     public void onInitialize() {
+        new CommonNetworkFabric().onInitialize();
         CommonMod.init();
 
 		ServerLifecycleEvents.SERVER_STARTING.register(ConfigFunctions::initConfig);

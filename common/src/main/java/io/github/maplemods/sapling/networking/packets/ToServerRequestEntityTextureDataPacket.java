@@ -1,8 +1,8 @@
 package io.github.maplemods.sapling.networking.packets;
 
-import commonnetwork.api.Dispatcher;
-import commonnetwork.networking.data.PacketContext;
-import commonnetwork.networking.data.Side;
+import io.github.maplemods.sapling.commonnetwork.api.Dispatcher;
+import io.github.maplemods.sapling.commonnetwork.networking.data.PacketContext;
+import io.github.maplemods.sapling.commonnetwork.networking.data.Side;
 import io.github.maplemods.sapling.data.Constants;
 import io.github.maplemods.sapling.functions.TagFunctions;
 import net.minecraft.network.FriendlyByteBuf;

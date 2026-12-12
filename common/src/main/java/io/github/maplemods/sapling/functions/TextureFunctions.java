@@ -2,7 +2,7 @@ package io.github.maplemods.sapling.functions;
 
 import io.github.maplemods.sapling.data.TextureEntry;
 import io.github.maplemods.sapling.data.Textures;
-import commonnetwork.api.Dispatcher;
+import io.github.maplemods.sapling.commonnetwork.api.Dispatcher;
 import io.github.maplemods.sapling.data.ClientVariables;
 import io.github.maplemods.sapling.networking.packets.ToServerRequestEntityTextureDataPacket;
 import io.github.maplemods.sapling.services.Services;
